@@ -5,7 +5,12 @@ export function ChatMessage({ room, username, message, replayed }) {
             {username ? (
                 <span>
                     <code>[{room}]</code>
-                    <b>{username}</b>: {message}
+                    <b>{username}</b>:{" "}
+                    <span
+                        dangerouslySetInnerHTML={{
+                            __html: message,
+                        }}
+                    />
                 </span>
             ) : (
                 <i>{message}</i>

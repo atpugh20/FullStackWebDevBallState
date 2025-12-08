@@ -23,6 +23,8 @@ export function useChat() {
         return rooms;
     }
     useEffect(() => {
+        if (!socket) return;
+
         socket.on("chat.message", receiveMessage);
         return () => socket.off("chat.message", receiveMessage);
     }, []);

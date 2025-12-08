@@ -10,7 +10,8 @@ import { useAuth } from "../contexts/AuthContext.jsx";
 // import { createPost } from '../api/posts.js'
 import { Link } from "react-router-dom";
 import slug from "slug";
-export function CreatePost() {
+
+export function CreatePost({ onSend }) {
     const [title, setTitle] = useState("");
     const [contents, setContents] = useState("");
     const [imageURL, setImageURL] = useState("");
@@ -25,10 +26,16 @@ export function CreatePost() {
     mutationFn: () => createPost(token, { title, contents }),
     onSuccess: () => queryClient.invalidateQueries(['posts']),
   }) */
+
     const handleSubmit = (e) => {
         e.preventDefault();
         //createPostMutation.mutate()
         createPost();
+        onSend(
+            `<a href="/posts/${data.createPost.id}/${slug(
+                data.createPost.title,
+            )}">A new recipe has been added.</a>`,
+        );
     };
     if (!token) return <div>Please log in to create new posts.</div>;
     return (
@@ -44,7 +51,7 @@ export function CreatePost() {
                 />
             </div>
             <br />
-            <label htmlFor="create-title">Image URL: </label>
+            <label htmlFor="create-image-url">Image URL: </label>
             <input
                 type="text"
                 name="create-image-url"
@@ -53,6 +60,8 @@ export function CreatePost() {
                 onChange={(e) => setImageURL(e.target.value)}
             />
             <br />
+            <br />
+            <label>Ingredients: </label>
             <textarea
                 value={contents}
                 onChange={(e) => setContents(e.target.value)}

@@ -12,6 +12,7 @@ import { useState } from "react";
 import { Status } from "../components/Status.jsx";
 import { ChatRoom } from "../components/ChatRoom.jsx";
 import { useSocket } from "../contexts/SocketIOContext.jsx";
+import { useChat } from "../hooks/useChat.js";
 
 export function Blog() {
     const [author, setAuthor] = useState("");
@@ -32,6 +33,7 @@ export function Blog() {
         postsQuery.data?.postsByAuthor ?? postsQuery.data?.posts ?? [];
 
     const { status } = useSocket();
+    const { messages, sendMessage } = useChat();
 
     return (
         <div style={{ padding: 8 }}>
@@ -49,7 +51,7 @@ export function Blog() {
             <br />
             {status === "connected" && <ChatRoom />}
             <hr />
-            <CreatePost />
+            {status === "connected" && <CreatePost onSend={sendMessage} />}
             <br />
             <hr />
             Filter by:

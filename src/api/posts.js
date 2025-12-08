@@ -1,3 +1,5 @@
+import { useChat } from "../hooks/useChat.js";
+
 export const getPosts = async (queryParams) => {
     const res = await fetch(
         `${import.meta.env.VITE_BACKEND_URL}/posts?` +
@@ -26,5 +28,6 @@ posts`,
             body: JSON.stringify(post),
         },
     );
+
     return await res.json();
 };

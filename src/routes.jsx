@@ -38,11 +38,7 @@ export const routes = [
         },
         Component() {
             const dehydratedState = useLoaderData();
-            return (
-                <HydrationBoundary state={dehydratedState}>
-                    <Blog />
-                </HydrationBoundary>
-            );
+            return <Blog />;
         },
     },
     {
