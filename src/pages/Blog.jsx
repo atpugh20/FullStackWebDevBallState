@@ -9,6 +9,10 @@ import { GET_POSTS, GET_POSTS_BY_AUTHOR } from "../api/graphql/posts.js";
 import { useState } from "react";
 //import { useQuery } from '@tanstack/react-query'
 //import { getPosts } from '../api/posts.js'
+import { Status } from "../components/Status.jsx";
+import { ChatRoom } from "../components/ChatRoom.jsx";
+import { useSocket } from "../contexts/SocketIOContext.jsx";
+
 export function Blog() {
     const [author, setAuthor] = useState("");
     const [sortBy, setSortBy] = useState("createdAt");
@@ -26,6 +30,9 @@ export function Blog() {
     );
     const posts =
         postsQuery.data?.postsByAuthor ?? postsQuery.data?.posts ?? [];
+
+    const { status } = useSocket();
+
     return (
         <div style={{ padding: 8 }}>
             <Helmet>
@@ -37,6 +44,10 @@ export function Blog() {
             </Helmet>
             <Header />
             <br />
+            <hr />
+            <Status />
+            <br />
+            {status === "connected" && <ChatRoom />}
             <hr />
             <CreatePost />
             <br />
